@@ -17,6 +17,20 @@ export class AiService {
     }
   }
 
+  async generateConnectionNote(context: {
+    leadName: string;
+    leadTitle: string;
+    company: string;
+    industry: string;
+    senderFirstName?: string;
+  }): Promise<string> {
+    const firstName = context.leadName.split(' ')[0];
+    const senderName = context.senderFirstName || 'Ezekiel';
+    const insight = await this.researchCompany(context.company, context.industry);
+
+    return `Bonjour ${firstName}, votre parcours de ${context.leadTitle} chez ${context.company} m'a interpellé — notamment ${insight}. Au plaisir d'échanger ! ${senderName}`;
+  }
+
   async researchCompany(company: string, industry: string): Promise<string> {
     const apiKey = this.config.get<string>('SERPAPI_API_KEY');
 

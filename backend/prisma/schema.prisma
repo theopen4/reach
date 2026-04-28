@@ -23,6 +23,7 @@ enum Plan {
 
 enum LeadStatus {
   NEW
+  CONNECTION_SENT
   CONTACTED
   IN_DISCUSSION
   CONVERTED

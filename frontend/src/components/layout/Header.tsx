@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import React from 'react';
 import { Search, Bell, Menu, Moon, Sun, ChevronDown } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
 import { useUiStore } from '@/store/uiStore';
@@ -8,9 +9,10 @@ import { useUiStore } from '@/store/uiStore';
 interface HeaderProps {
   title: string;
   subtitle?: string;
+  actions?: React.ReactNode;
 }
 
-export function Header({ title, subtitle }: HeaderProps) {
+export function Header({ title, subtitle, actions }: HeaderProps) {
   const { user } = useAuthStore();
   const { darkMode, toggleDarkMode, toggleSidebar } = useUiStore();
   const [notifOpen, setNotifOpen] = useState(false);
@@ -39,6 +41,9 @@ export function Header({ title, subtitle }: HeaderProps) {
         <h1 className="text-lg font-semibold text-slate-900 dark:text-white truncate">{title}</h1>
         {subtitle && <p className="text-xs text-slate-400 truncate">{subtitle}</p>}
       </div>
+
+      {/* Actions slot */}
+      {actions && <div className="flex items-center gap-2">{actions}</div>}
 
       {/* Search */}
       <div className="hidden md:flex items-center gap-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded px-3 py-2 w-56">

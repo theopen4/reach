@@ -34,6 +34,24 @@ export class LeadsController {
     return this.leadsService.getStats(req.user.id);
   }
 
+  @Get('routine')
+  @ApiOperation({ summary: 'Get daily routine: connection requests to send + messages to send post-acceptance' })
+  getRoutine(@Request() req) {
+    return this.leadsService.getRoutine(req.user.id);
+  }
+
+  @Post(':id/connection-sent')
+  @ApiOperation({ summary: 'Mark connection request as sent (NEW → CONNECTION_SENT)' })
+  markConnectionSent(@Request() req, @Param('id') id: string) {
+    return this.leadsService.markConnectionSent(id, req.user.id);
+  }
+
+  @Post(':id/accepted')
+  @ApiOperation({ summary: 'Mark connection accepted and message sent (CONNECTION_SENT → CONTACTED)' })
+  markAccepted(@Request() req, @Param('id') id: string, @Body() body: { message?: string }) {
+    return this.leadsService.markAccepted(id, req.user.id, body.message);
+  }
+
   @Get('send-queue')
   @ApiOperation({ summary: 'Get leads ready to contact today with AI-generated messages' })
   getSendQueue(@Request() req) {

@@ -121,6 +121,97 @@ export class LeadsService {
     return { total, contacted, inDiscussion, converted };
   }
 
+  async getRoutine(userId: string): Promise<{ toConnect: any[]; toMessage: any[] }> {
+    const user = await this.prisma.user.findUnique({ where: { id: userId } }) as any;
+    const senderFirstName = user?.name ? user.name.split(' ')[0] : undefined;
+    const tone = user?.outreachTone || 'expert';
+    const services = user?.services ? user.services.split(',') : [];
+
+    const [newLeads, pendingLeads] = await Promise.all([
+      this.prisma.lead.findMany({
+        where: { userId, status: 'NEW' },
+        orderBy: { aiScore: 'desc' },
+        take: 20,
+      }),
+      this.prisma.lead.findMany({
+        where: { userId, status: 'CONNECTION_SENT' },
+        orderBy: { updatedAt: 'asc' },
+        take: 20,
+      }),
+    ]);
+
+    const toConnect = await Promise.all(newLeads.map(async (lead) => {
+      const note = await this.aiService.generateConnectionNote({
+        leadName: lead.name,
+        leadTitle: lead.title,
+        company: lead.company,
+        industry: lead.industry,
+        senderFirstName,
+      });
+      return { lead, note };
+    }));
+
+    const toMessage = await Promise.all(pendingLeads.map(async (lead) => {
+      const conversation = await this.prisma.conversation.findFirst({
+        where: { userId, leadId: lead.id },
+        include: {
+          messages: { where: { direction: 'SENT' }, orderBy: { createdAt: 'desc' }, take: 1 },
+        },
+      });
+      const message = conversation?.messages[0]?.content
+        || await this.aiService.generateMessageSuggestion({
+            leadName: lead.name,
+            leadTitle: lead.title,
+            company: lead.company,
+            industry: lead.industry,
+            tone,
+            services,
+            senderFirstName,
+          });
+      return { lead, message, conversationId: conversation?.id ?? null };
+    }));
+
+    return { toConnect, toMessage };
+  }
+
+  async markConnectionSent(leadId: string, userId: string): Promise<any> {
+    await this.findOne(leadId, userId);
+    return this.prisma.lead.update({
+      where: { id: leadId },
+      data: { status: 'CONNECTION_SENT' },
+    });
+  }
+
+  async markAccepted(leadId: string, userId: string, message?: string): Promise<any> {
+    const lead = await this.findOne(leadId, userId);
+
+    let conversation = await this.prisma.conversation.findFirst({ where: { userId, leadId } });
+    if (!conversation) {
+      conversation = await this.prisma.conversation.create({ data: { userId, leadId } });
+    }
+
+    if (message) {
+      const already = await this.prisma.message.findFirst({
+        where: { conversationId: conversation.id, content: message, direction: 'SENT' },
+      });
+      if (!already) {
+        await this.prisma.message.create({
+          data: { conversationId: conversation.id, content: message, direction: 'SENT', isAiGenerated: true },
+        });
+      }
+    }
+
+    await this.prisma.conversation.update({
+      where: { id: conversation.id },
+      data: { lastMessageAt: new Date() },
+    });
+
+    return this.prisma.lead.update({
+      where: { id: leadId },
+      data: { status: 'CONTACTED', lastContactDate: new Date() },
+    });
+  }
+
   async getSendQueue(userId: string, limit = 15): Promise<any[]> {
     // Tous les leads NEW, triés par score — aucune campagne requise
     const leads = await this.prisma.lead.findMany({

@@ -6,7 +6,7 @@ import {
   Shield,
   LayoutDashboard,
   Users,
-  Megaphone,
+  CalendarCheck,
   MessageSquare,
   BarChart2,
   Settings,
@@ -19,7 +19,7 @@ import { useAuthStore } from '@/store/authStore';
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/leads', label: 'Prospects', icon: Users },
-  { href: '/campaigns', label: 'Campagnes', icon: Megaphone },
+  { href: '/routine', label: 'Routine du jour', icon: CalendarCheck },
   { href: '/inbox', label: 'Messages', icon: MessageSquare },
   { href: '/analytics', label: 'Analytics', icon: BarChart2 },
   { href: '/settings', label: 'Paramètres', icon: Settings },
