@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reach — DevSecOps - Tableau de Bord</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#5048e5",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#121121",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="flex h-screen overflow-hidden">
+<!-- Persistent Left Sidebar -->
+<aside class="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col">
+<div class="p-6">
+<div class="flex items-center gap-3">
+<div class="bg-primary rounded-lg size-10 flex items-center justify-center text-white">
+<span class="material-symbols-outlined">security</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-base font-bold leading-none">Reach</h1>
+<p class="text-slate-500 text-xs mt-1">DevSecOps Prospecting</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary font-medium" href="#">
+<span class="material-symbols-outlined text-[22px]">dashboard</span>
+<span class="text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">group</span>
+<span class="text-sm">Prospects</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">campaign</span>
+<span class="text-sm">Campaigns</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">inbox</span>
+<span class="text-sm">Inbox</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">bar_chart</span>
+<span class="text-sm">Analytics</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">settings</span>
+<span class="text-sm">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">help</span>
+<span class="text-sm">Help Center</span>
+</a>
+</div>
+</aside>
+<!-- Main Workspace -->
+<div class="flex-1 flex flex-col overflow-hidden">
+<!-- Top Header -->
+<header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between px-8 shrink-0">
+<div class="flex items-center gap-2">
+<h2 class="text-lg font-bold text-slate-900 dark:text-white">Tableau de Bord</h2>
+</div>
+<div class="flex items-center gap-6">
+<button class="flex items-center gap-2 px-4 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-semibold">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+</span>
+<span>Agents IA Actifs</span>
+</button>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg relative transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2.5 h-2 w-2 bg-rose-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-800"></div>
+<div class="flex items-center gap-3 cursor-pointer">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold leading-none">Alex Moreau</p>
+<p class="text-[11px] text-slate-500 mt-1 uppercase tracking-wider font-semibold">Admin</p>
+</div>
+<div class="size-10 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center overflow-hidden">
+<img alt="User Profile" class="size-full object-cover" data-alt="Stylized user avatar for dashboard profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzQGHy_7GZJgUESlyhhGZj8U2u3NKlYSIfzSluc3wIGBqsr8kgNlTM1PcmOSmt9jmuH_ECA69NppMwbd3HaZ_xvF42yeErc50QutAHS-8-91w8Cv0yVsuABhKifjRjtyfma79BtEh6vPvMhm4grOPbaT8hldcw5waDcso479OU63OKRnMhK5Z1-pVbmPCdUuu4wYXD8EruiZVKXhy1l0iGcOSTi6YWlR4murFukoNH3HqqP9D_Cjqelt7G--IvDvgnNfUmuj1_OCA"/>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Scrollable Content -->
+<main class="flex-1 overflow-y-auto p-8 no-scrollbar">
+<!-- Metric Cards Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<p class="text-slate-500 text-sm font-medium">Pipeline Missions</p>
+<span class="material-symbols-outlined text-primary">payments</span>
+</div>
+<div class="flex items-baseline gap-2">
+<h3 class="text-2xl font-bold">$4,500</h3>
+<span class="text-emerald-500 text-sm font-bold">+15%</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<p class="text-slate-500 text-sm font-medium">Nouveaux Prospects</p>
+<span class="material-symbols-outlined text-primary">person_add</span>
+</div>
+<div class="flex items-baseline gap-2">
+<h3 class="text-2xl font-bold">124</h3>
+<span class="text-emerald-500 text-sm font-bold">+8%</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<p class="text-slate-500 text-sm font-medium">Messages Envoyés</p>
+<span class="material-symbols-outlined text-primary">send</span>
+</div>
+<div class="flex items-baseline gap-2">
+<h3 class="text-2xl font-bold">892</h3>
+<span class="text-emerald-500 text-sm font-bold">+22%</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<p class="text-slate-500 text-sm font-medium">Conv. Rate</p>
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+<div class="flex items-baseline gap-2">
+<h3 class="text-2xl font-bold">12%</h3>
+<span class="text-emerald-500 text-sm font-bold">+2%</span>
+</div>
+</div>
+</div>
+<!-- Two Column Layout Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-5 gap-8">
+<!-- Left: Campaign Trend Chart -->
+<div class="xl:col-span-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h4 class="text-lg font-bold">Campaign Performance</h4>
+<p class="text-sm text-slate-500">Growth trend over the last 30 days</p>
+</div>
+<div class="flex bg-slate-50 dark:bg-slate-800 p-1 rounded-lg">
+<button class="px-3 py-1 text-xs font-bold bg-white dark:bg-slate-700 rounded shadow-sm">Daily</button>
+<button class="px-3 py-1 text-xs font-medium text-slate-500">Weekly</button>
+</div>
+</div>
+<div class="relative h-[300px] w-full mt-4">
+
+</div>
+<div class="flex justify-between mt-4 px-2">
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Mon</span>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Tue</span>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Wed</span>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Thu</span>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Fri</span>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Sat</span>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Sun</span>
+</div>
+</div>
+<!-- Right: AI Agent Activity Feed -->
+<div class="xl:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm flex flex-col h-full max-h-[500px]">
+<div class="flex items-center justify-between mb-6 shrink-0">
+<h4 class="text-lg font-bold">AI Agent Activity Feed</h4>
+<span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider rounded">Live</span>
+</div>
+<div class="flex-1 overflow-y-auto space-y-4 pr-2 no-scrollbar">
+<!-- Feed Item -->
+<div class="flex gap-4 p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<div class="size-9 shrink-0 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center text-emerald-600">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<div>
+<p class="text-sm font-medium">Agent <span class="text-primary font-bold">Alpha</span> scored lead at 95%</p>
+<p class="text-[11px] text-slate-500 mt-1">TechCorp Global • 2 mins ago</p>
+</div>
+</div>
+<!-- Feed Item -->
+<div class="flex gap-4 p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<div class="size-9 shrink-0 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+</div>
+<div>
+<p class="text-sm font-medium">Agent <span class="text-primary font-bold">Beta</span> sent follow-up</p>
+<p class="text-[11px] text-slate-500 mt-1">Mark Johnston • 12 mins ago</p>
+</div>
+</div>
+<!-- Feed Item -->
+<div class="flex gap-4 p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<div class="size-9 shrink-0 rounded-full bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center text-amber-600">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+</div>
+<div>
+<p class="text-sm font-medium">Agent <span class="text-primary font-bold">Gamma</span> booked meeting</p>
+<p class="text-[11px] text-slate-500 mt-1">Solaris Systems • 45 mins ago</p>
+</div>
+</div>
+<!-- Feed Item -->
+<div class="flex gap-4 p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<div class="size-9 shrink-0 rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center text-purple-600">
+<span class="material-symbols-outlined text-[18px]">search</span>
+</div>
+<div>
+<p class="text-sm font-medium">Agent <span class="text-primary font-bold">Delta</span> identified 12 new prospects</p>
+<p class="text-[11px] text-slate-500 mt-1">SaaS Vertical • 1 hour ago</p>
+</div>
+</div>
+<!-- Feed Item -->
+<div class="flex gap-4 p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<div class="size-9 shrink-0 rounded-full bg-rose-100 dark:bg-rose-900/30 flex items-center justify-center text-rose-600">
+<span class="material-symbols-outlined text-[18px]">block</span>
+</div>
+<div>
+<p class="text-sm font-medium">Agent <span class="text-primary font-bold">Alpha</span> marked lead as low quality</p>
+<p class="text-[11px] text-slate-500 mt-1">Undisclosed Inc • 2 hours ago</p>
+</div>
+</div>
+<!-- Feed Item -->
+<div class="flex gap-4 p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<div class="size-9 shrink-0 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center text-emerald-600">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<div>
+<p class="text-sm font-medium">Agent <span class="text-primary font-bold">Beta</span> scored lead at 91%</p>
+<p class="text-[11px] text-slate-500 mt-1">Quantum Labs • 3 hours ago</p>
+</div>
+</div>
+</div>
+<button class="mt-4 w-full py-2 text-sm font-semibold text-primary border-t border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors shrink-0">
+                            View Full History
+                        </button>
+</div>
+</div>
+<!-- Footer/Bottom Status Bar -->
+<div class="mt-8 flex items-center justify-between py-4 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-emerald-500"></span>
+<span class="text-xs text-slate-500 font-medium">System Health: Optimal</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-primary"></span>
+<span class="text-xs text-slate-500 font-medium">API Latency: 42ms</span>
+</div>
+</div>
+<div class="text-xs text-slate-400">
+                        © 2024 AI Multi-Agent Sales System • v2.4.1
+                    </div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

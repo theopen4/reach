@@ -1,0 +1,10 @@
+services:
+  backend:
+    ports:
+      - '3002:3001'
+    environment:
+      FRONTEND_URL: http://localhost:3000
+
+  frontend:
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:3002/api

@@ -1,0 +1,302 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  OWNER
+  ADMIN
+  MEMBER
+}
+
+enum Plan {
+  FREE
+  PRO
+  AGENCY
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  IN_DISCUSSION
+  CONVERTED
+}
+
+enum EngagementStatus {
+  REPLIED
+  FOLLOW_UP
+  READ
+  ACTIVE
+  NONE
+}
+
+enum CampaignStatus {
+  ACTIVE
+  PAUSED
+  DRAFT
+}
+
+enum NodeType {
+  TRIGGER
+  CONDITION
+  ACTION
+  DELAY
+}
+
+enum ConversationStatus {
+  ACTIVE
+  ARCHIVED
+}
+
+enum MessageDirection {
+  SENT
+  RECEIVED
+}
+
+enum AgentName {
+  ALPHA
+  BETA
+  GAMMA
+  DELTA
+}
+
+enum AgentStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  CANCELED
+  PAST_DUE
+  CANCELLED
+}
+
+enum TeamMemberRole {
+  ADMIN
+  MEMBER
+  VIEWER
+}
+
+model User {
+  id                  String    @id @default(cuid())
+  email               String    @unique
+  password            String
+  name                String
+  avatar              String?
+  role                Role      @default(MEMBER)
+  plan                Plan      @default(FREE)
+  linkedinConnected   Boolean   @default(false)
+  linkedinAccessToken String?
+  linkedinId          String?   @unique
+  unipileAccountId    String?
+  onboardingComplete  Boolean   @default(false)
+  services            String?
+  outreachTone        String?   @default("expert")
+  dailyLimitDefault   Int       @default(15)
+  resetToken          String?
+  resetTokenExpiry    DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  leads         Lead[]
+  campaigns     Campaign[]
+  conversations Conversation[]
+  agents        Agent[]
+  analytics     Analytics[]
+  teamMembers   TeamMember[]   @relation("TeamOwner")
+  apiKeys       ApiKey[]
+  subscription  Subscription?
+}
+
+model Lead {
+  id               String           @id @default(cuid())
+  name             String
+  avatar           String?
+  title            String
+  company          String
+  industry         String
+  companySize      String
+  aiScore          Int              @default(0)
+  status           LeadStatus       @default(NEW)
+  engagementStatus EngagementStatus @default(NONE)
+  lastContactDate  DateTime?
+  linkedinUrl      String?
+  email            String?
+  notes            String?
+  techStack        String?
+  complianceNeeds  String?
+  securityMaturity String?
+  userId           String
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  user          User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  conversations Conversation[]
+  campaignLeads CampaignLead[]
+}
+
+model Campaign {
+  id              String         @id @default(cuid())
+  name            String
+  status          CampaignStatus @default(DRAFT)
+  triggerType     String         @default("LinkedIn Search")
+  dailyLimit      Int            @default(15)
+  timezone        String         @default("UTC")
+  randomDelays    Boolean        @default(true)
+  autoEngagement  Boolean        @default(false)
+  weekendPause    Boolean        @default(true)
+  messagesUsed    Int            @default(0)
+  messagesTotal   Int            @default(1000)
+  userId          String
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  nodes         CampaignNode[]
+  campaignLeads CampaignLead[]
+}
+
+model CampaignNode {
+  id         String   @id @default(cuid())
+  campaignId String
+  type       NodeType
+  label      String
+  config     Json     @default("{}")
+  order      Int
+  createdAt  DateTime @default(now())
+
+  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+}
+
+model CampaignLead {
+  id            String    @id @default(cuid())
+  campaignId    String
+  leadId        String
+  status        String    @default("ENROLLED")
+  stepIndex     Int       @default(0)
+  nextJobId     String?
+  lastMessageAt DateTime?
+  joinedAt      DateTime  @default(now())
+
+  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  lead     Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  @@unique([campaignId, leadId])
+}
+
+model Conversation {
+  id            String             @id @default(cuid())
+  userId        String
+  leadId        String
+  status        ConversationStatus @default(ACTIVE)
+  aiEnabled     Boolean            @default(true)
+  lastMessageAt DateTime           @default(now())
+  unipileChatId String?
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lead     Lead      @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  messages Message[]
+}
+
+model Message {
+  id               String           @id @default(cuid())
+  conversationId   String
+  content          String
+  direction        MessageDirection
+  isAiGenerated    Boolean          @default(false)
+  readAt           DateTime?
+  unipileMessageId String?
+  createdAt        DateTime         @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+}
+
+model Agent {
+  id           String      @id @default(cuid())
+  name         AgentName
+  status       AgentStatus @default(ACTIVE)
+  lastAction   String?
+  lastActionAt DateTime?
+  userId       String
+  createdAt    DateTime    @default(now())
+
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  agentLogs AgentLog[]
+
+  @@unique([userId, name])
+}
+
+model AgentLog {
+  id        String   @id @default(cuid())
+  agentId   String
+  action    String
+  target    String
+  result    String   @default("success")
+  createdAt DateTime @default(now())
+
+  agent Agent @relation(fields: [agentId], references: [id], onDelete: Cascade)
+}
+
+model Analytics {
+  id         String   @id @default(cuid())
+  userId     String
+  date       DateTime @default(now()) @db.Date
+  openRate   Float    @default(0)
+  replyRate  Float    @default(0)
+  bounceRate Float    @default(0)
+  sourced    Int      @default(0)
+  contacted  Int      @default(0)
+  replied    Int      @default(0)
+  converted  Int      @default(0)
+  sent       Int      @default(0)
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+}
+
+model Subscription {
+  id                     String             @id @default(cuid())
+  userId                 String             @unique
+  plan                   String             @default("FREE")
+  status                 SubscriptionStatus @default(ACTIVE)
+  currentPeriodEnd       DateTime
+  stripeCustomerId       String?
+  stripeSubscriptionId   String?
+  createdAt              DateTime           @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model TeamMember {
+  id         String         @id @default(cuid())
+  ownerId    String
+  email      String
+  name       String?
+  role       TeamMemberRole @default(MEMBER)
+  invitedAt  DateTime       @default(now())
+  acceptedAt DateTime?
+
+  owner User @relation("TeamOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+}
+
+model ApiKey {
+  id         String    @id @default(cuid())
+  userId     String
+  name       String
+  key        String    @unique @default(cuid())
+  lastUsedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

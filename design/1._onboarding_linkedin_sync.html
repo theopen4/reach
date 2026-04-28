@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reach — DevSecOps - Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#5048e5",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#121121",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .step-inactive {
+            @apply opacity-40 grayscale;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="flex min-h-screen flex-col lg:flex-row">
+<!-- Left Section: Value Proposition -->
+<div class="relative hidden lg:flex lg:w-1/2 flex-col justify-center p-12 bg-primary/5 dark:bg-primary/10 overflow-hidden">
+<div class="absolute top-10 left-10 flex items-center gap-2">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-xl">rocket_launch</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Reach</h2>
+</div>
+<div class="relative z-10 max-w-lg">
+<h1 class="text-5xl font-black leading-tight tracking-tight mb-6">
+                    Automate your outreach &amp; Find <span class="text-primary">high-value</span> leads
+                </h1>
+<p class="text-lg text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
+                    The ultimate B2B tool for freelancers to scale their business with AI-powered networking and smart automation.
+                </p>
+<div class="space-y-4">
+<div class="flex items-center gap-4 p-4 bg-white/50 dark:bg-slate-800/50 rounded-xl border border-primary/10">
+<div class="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">auto_graph</span>
+</div>
+<div>
+<p class="font-semibold">Smart Prospecting</p>
+<p class="text-sm text-slate-500">AI filters leads based on your ideal client profile.</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 bg-white/50 dark:bg-slate-800/50 rounded-xl border border-primary/10">
+<div class="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">chat_bubble</span>
+</div>
+<div>
+<p class="font-semibold">Personalized Outreach</p>
+<p class="text-sm text-slate-500">Human-like messaging tailored to each recipient.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Abstract Background Pattern -->
+<div class="absolute -bottom-24 -right-24 w-96 h-96 bg-primary/10 rounded-full blur-3xl" data-alt="Abstract purple circular gradient pattern background"></div>
+<div class="absolute top-1/2 -left-24 w-64 h-64 bg-primary/5 rounded-full blur-2xl" data-alt="Soft indigo glow effect for background"></div>
+</div>
+<!-- Right Section: Wizard UI -->
+<div class="flex flex-1 flex-col bg-white dark:bg-background-dark p-6 lg:p-20">
+<header class="flex items-center justify-between mb-12 lg:hidden">
+<div class="flex items-center gap-2">
+<div class="size-6 bg-primary rounded flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm">rocket_launch</span>
+</div>
+<h2 class="text-lg font-bold tracking-tight">Reach</h2>
+</div>
+</header>
+<div class="mx-auto w-full max-w-[480px]">
+<div class="mb-10">
+<div class="flex items-center gap-4 mb-8">
+<div class="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white text-sm font-bold">1</div>
+<div class="h-[2px] w-12 bg-primary"></div>
+<div class="flex h-8 w-8 items-center justify-center rounded-full bg-primary/20 text-primary text-sm font-bold">2</div>
+<div class="h-[2px] w-12 bg-slate-200 dark:bg-slate-800"></div>
+<div class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-200 dark:bg-slate-800 text-slate-500 text-sm font-bold">3</div>
+</div>
+<h2 class="text-3xl font-bold mb-2">Setup your assistant</h2>
+<p class="text-slate-500">Let's get your profile connected and configured.</p>
+</div>
+<!-- Step 1: Connect -->
+<section class="space-y-6">
+<div class="space-y-2">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Step 1: Authenticate</label>
+<button class="w-full flex items-center justify-center gap-3 px-6 py-4 bg-[#0077b5] hover:bg-[#006097] text-white rounded-xl font-bold transition-all shadow-lg shadow-indigo-500/10">
+
+                            Connect with LinkedIn
+                        </button>
+</div>
+<!-- Step 2: Status Indicator -->
+<div class="space-y-2 pt-4">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Step 2: Syncing Profile</label>
+<div class="flex items-center gap-4 p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 rounded-xl">
+<div class="relative flex h-5 w-5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-5 w-5 bg-primary"></span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<span class="text-sm font-medium text-slate-900 dark:text-slate-100">Syncing contacts and history...</span>
+<span class="text-xs font-bold text-primary">65%</span>
+</div>
+<div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary h-1.5 rounded-full" style="width: 65%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Step 3: Configuration Form -->
+<div class="space-y-6 pt-6 border-t border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">settings_suggest</span>
+<h3 class="text-lg font-bold">Step 3: Target Audience</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="text-xs font-bold uppercase tracking-wider text-slate-500">Industry</label>
+<select class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:ring-primary focus:border-primary">
+<option>SaaS &amp; Technology</option>
+<option>Marketing Agency</option>
+<option>Fintech</option>
+<option>Healthcare</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-bold uppercase tracking-wider text-slate-500">Company Size</label>
+<select class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:ring-primary focus:border-primary">
+<option>1-10 (Seed)</option>
+<option>11-50 (Early Stage)</option>
+<option>51-200 (Mid-market)</option>
+<option>200+ (Enterprise)</option>
+</select>
+</div>
+</div>
+<div class="space-y-3">
+<label class="text-xs font-bold uppercase tracking-wider text-slate-500">AI Outreach Tone</label>
+<div class="grid grid-cols-3 gap-3">
+<button class="flex flex-col items-center justify-center p-3 rounded-lg border-2 border-primary bg-primary/5 text-primary">
+<span class="material-symbols-outlined mb-1">work</span>
+<span class="text-xs font-bold">Professional</span>
+</button>
+<button class="flex flex-col items-center justify-center p-3 rounded-lg border-2 border-slate-100 dark:border-slate-800 hover:border-primary/50 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined mb-1">sentiment_satisfied</span>
+<span class="text-xs font-bold">Friendly</span>
+</button>
+<button class="flex flex-col items-center justify-center p-3 rounded-lg border-2 border-slate-100 dark:border-slate-800 hover:border-primary/50 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined mb-1">bolt</span>
+<span class="text-xs font-bold">Direct</span>
+</button>
+</div>
+</div>
+<button class="w-full py-4 bg-primary text-white rounded-xl font-bold text-lg hover:shadow-xl hover:shadow-primary/20 transition-all mt-4">
+                            Complete Setup
+                        </button>
+</div>
+</section>
+<footer class="mt-12 text-center">
+<p class="text-sm text-slate-400">
+                        Need help? <a class="text-primary font-semibold hover:underline" href="#">Contact our support team</a>
+</p>
+</footer>
+</div>
+</div>
+</div>
+</body></html>

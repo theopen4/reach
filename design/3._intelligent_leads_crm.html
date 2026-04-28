@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#5048e5",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#121121",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>Intelligent Leads CRM</title>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="flex h-screen overflow-hidden">
+<aside class="w-64 flex-shrink-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col">
+<div class="p-6 flex items-center gap-3">
+<div class="size-10 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<div>
+<h1 class="font-bold text-lg leading-tight">Sales AI</h1>
+<p class="text-xs text-slate-500 dark:text-slate-400">Enterprise Plan</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">group</span>
+<span class="text-sm font-medium">Prospects</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">send</span>
+<span class="text-sm font-medium">Campaigns</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="text-sm font-medium">Analytics</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</div>
+</aside>
+<main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<header class="h-16 flex items-center justify-between px-8 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 z-10">
+<div class="flex items-center gap-4 flex-1">
+<h2 class="text-xl font-bold tracking-tight">Leads Management</h2>
+<div class="relative w-full max-w-md ml-4">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary/50 placeholder-slate-500" placeholder="Search prospects..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all">
+<span class="material-symbols-outlined text-lg">upload_file</span>
+<span>+ Import Leads</span>
+</button>
+<div class="h-8 w-px bg-slate-200 dark:border-slate-700"></div>
+<div class="size-10 rounded-full bg-slate-200 dark:bg-slate-700 bg-cover bg-center border-2 border-white dark:border-slate-800" data-alt="User profile avatar circle" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC_ImgDoUQm4GlzncnL8JT33LGRVWgE9oEiMUb-P6D8ENgi-EpCc2WKEfa6ipeHT3PpnxpeUr4uyBY9B09kOw5-10IldaXpJLVlVPDs28IowL4j2JnN1r224f3kgR59q6Dn9pR4VUzVanVtNGGT7V1PIrq_28aL2tF9lNTtKWA8lRG1lVKJ2v2aNl9ScxgNv7gVmqzonfuXzm4wp6csc4F_pZoxgNdSRXkBa3T0UC9ZafYJ1Cra7LVDlw2WPnSb_Ivy0xr0c2iAT3k')"></div>
+</div>
+</header>
+<div class="flex-1 overflow-auto p-8">
+<div class="flex items-center justify-between mb-6">
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium hover:border-primary transition-colors">
+<span class="text-slate-500 dark:text-slate-400">Industry:</span>
+<span>All Industries</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium hover:border-primary transition-colors">
+<span class="text-slate-500 dark:text-slate-400">Score Range:</span>
+<span>80-100</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-1.5 text-slate-500 hover:text-primary transition-colors text-sm font-medium">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+<span>More Filters</span>
+</button>
+</div>
+<div class="text-sm text-slate-500 dark:text-slate-400">
+                        Showing <span class="font-semibold text-slate-900 dark:text-white">1,284</span> active leads
+                    </div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Prospect</th>
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Job Title</th>
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Company</th>
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">AI Score</th>
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Pipeline Status</th>
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">AI Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-primary/20 bg-cover bg-center" data-alt="Portrait of Sarah Jenkins" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC6gfRpSK3zhgQLD_bENemJjGeA5zONdyjPaFpPD68gPt5Hh92nEgIZ0T6woBS-wqvMq1ikygeEdtvNbqrlDcXzJ9Pfks1EB9ip_OpDu8KEaCY1h2vTNwiiAXezHFYyzncQExHESYeijqQ4tcmsno6I451dCchQU81AhGk5Os4VJ79GzYSPEar7unNdZZShIlJStqbFGD7K7lPsDIThNa4U8wAeo6qAaOzIYFSneU3bG3_13XL8eOnyMu6oGuHht-i47Fv4SER4abg')"></div>
+<div class="font-semibold text-sm">Sarah Jenkins</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">CEO</td>
+<td class="px-6 py-4 text-sm font-medium">TechFlow Solutions</td>
+<td class="px-6 py-4">
+<div class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400">
+                                        98/100
+                                    </div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1 group cursor-pointer text-sm font-medium px-2 py-1 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 w-fit">
+<span class="size-2 rounded-full bg-blue-500 mr-1.5"></span>
+                                        New
+                                        <span class="material-symbols-outlined text-xs text-slate-400 group-hover:text-primary transition-colors">expand_more</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<button class="bg-primary hover:bg-primary/90 text-white px-4 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">auto_fix</span>
+                                        Send Intro
+                                    </button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-primary/20 bg-cover bg-center" data-alt="Portrait of Michael Chen" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCQ--U5ygsAfjh2Hm6AyDB7VNuRkJwqoErMkihhzEGKdVV4Ky2ngW6Fufp5QOXcXGyD12poc_RTVA1dExk919mYDwkQ-qcOgG0ZY7smVRqQQ24lbBfa7oOTTCWQE_PpPmk6V50fOxM9Vfw0182N4A0ttnOymiLlXhGLQyNpYV-x7JzuH_W2pyNg1ADelVsfpTrmC49tjrHAQp5qsSYZnHmXpsw-pG__pwPhjCq9vzyrYClrIQy1tiUN7j3pCmSKcInhq3e4_utwByA')"></div>
+<div class="font-semibold text-sm">Michael Chen</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">CTO</td>
+<td class="px-6 py-4 text-sm font-medium">CloudScale AI</td>
+<td class="px-6 py-4">
+<div class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400">
+                                        92/100
+                                    </div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1 group cursor-pointer text-sm font-medium px-2 py-1 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 w-fit">
+<span class="size-2 rounded-full bg-orange-400 mr-1.5"></span>
+                                        Contacted
+                                        <span class="material-symbols-outlined text-xs text-slate-400 group-hover:text-primary transition-colors">expand_more</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<button class="bg-primary/10 hover:bg-primary/20 text-primary px-4 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">update</span>
+                                        Follow Up
+                                    </button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-primary/20 bg-cover bg-center" data-alt="Portrait of Elena Rodriguez" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAqgRBu18CQdZlUjGnsgPWypxAuu-d7-R_H1-qMFO-9v-FF1WwcwUEu3UvmrvDCOzaXbCCfoWw0-r8wUzNxtpOi6e_q9SZixVsQzwJOl9A41iYa51poroeu4NkJ6NZrAMcAPjOk-gSzO2UdEtmsjOt-sB1TSZZ0X35jKKDq5wRdDayEB3grvnrZ0OSO_sMbIGMDt0J1p5KKUWMiPkqaFGnf9prrmGau5mbeRmdxyAk4fQnULvgyblQM-V5UWgmhs3HLcNGYFJXe2kk')"></div>
+<div class="font-semibold text-sm">Elena Rodriguez</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">VP Sales</td>
+<td class="px-6 py-4 text-sm font-medium">DataLink Systems</td>
+<td class="px-6 py-4">
+<div class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400">
+                                        85/100
+                                    </div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1 group cursor-pointer text-sm font-medium px-2 py-1 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 w-fit">
+<span class="size-2 rounded-full bg-purple-500 mr-1.5"></span>
+                                        In Discussion
+                                        <span class="material-symbols-outlined text-xs text-slate-400 group-hover:text-primary transition-colors">expand_more</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<button class="bg-primary hover:bg-primary/90 text-white px-4 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">auto_fix</span>
+                                        Send Intro
+                                    </button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-primary/20 bg-cover bg-center" data-alt="Portrait of David Kim" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDCsQyfkbulPqErPsZnIh2OgUs4chBv73zL_fEGn94qkkP04eF32CyamderWwu-zJAmR7CEJVTbCoGUoNMEMrt5e5DJxzMQo2iZiFlUx1qazFsJAfIZ8W9EVQLRDOPcLD4t2cJbAUENHVh5poEhVpKdDl4ZcZDldsMDK0SU3mSQ2hGsEVvDuEUZrc3QJgHa-el6x1-wIf8zW7ehRK_vTEga5vZtbBswWvwrKIFY4RaIQZ5mRfokxhcfgF34SqaR6stlzKLCrqT3IlA')"></div>
+<div class="font-semibold text-sm">David Kim</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Founder</td>
+<td class="px-6 py-4 text-sm font-medium">EcoSmart Home</td>
+<td class="px-6 py-4">
+<div class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400">
+                                        79/100
+                                    </div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1 group cursor-pointer text-sm font-medium px-2 py-1 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 w-fit">
+<span class="size-2 rounded-full bg-emerald-500 mr-1.5"></span>
+                                        Converted
+                                        <span class="material-symbols-outlined text-xs text-slate-400 group-hover:text-primary transition-colors">expand_more</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<button class="bg-primary/10 hover:bg-primary/20 text-primary px-4 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">update</span>
+                                        Follow Up
+                                    </button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/50">
+<div class="flex items-center gap-2">
+<button class="size-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</button>
+<button class="size-8 flex items-center justify-center rounded-lg bg-primary text-white text-xs font-bold">1</button>
+<button class="size-8 flex items-center justify-center rounded-lg text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-900 text-xs font-medium">2</button>
+<button class="size-8 flex items-center justify-center rounded-lg text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-900 text-xs font-medium">3</button>
+<span class="text-slate-400 px-1">...</span>
+<button class="size-8 flex items-center justify-center rounded-lg text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-900 text-xs font-medium">10</button>
+<button class="size-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+<div class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                            Results per page: 
+                            <select class="ml-1 bg-transparent border-none focus:ring-0 text-slate-900 dark:text-white font-bold cursor-pointer">
+<option>15</option>
+<option>50</option>
+<option>100</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
