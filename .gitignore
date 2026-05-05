@@ -34,3 +34,6 @@ Thumbs.db
 
 # pgAdmin local state
 pgadmin_data/
+
+# claude
+.claude
