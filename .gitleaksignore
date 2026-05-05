@@ -1,0 +1,15 @@
+# GitLeaks Ignore - False positives
+
+# Example files
+.env.example
+README.md
+
+# Test files
+**/*test*.ts
+**/*test*.js
+**/*.spec.ts
+**/*.spec.js
+
+# Documentation
+docs/**
+design/**

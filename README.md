@@ -1,6 +1,11 @@
 # Reach — LinkedIn Prospecting for DevSecOps
 
+[![CI Pipeline](https://github.com/VOTRE_USERNAME/reach/actions/workflows/ci.yml/badge.svg)](https://github.com/VOTRE_USERNAME/reach/actions/workflows/ci.yml)
+[![Security Scan](https://img.shields.io/badge/security-trivy-blue)](https://github.com/VOTRE_USERNAME/reach/security/code-scanning)
+
 Plateforme de prospection LinkedIn automatisée pour consultants et freelances DevSecOps.
+
+> **🚀 CI/CD** : Pipeline DevSecOps complet avec GitHub Actions + ArgoCD ([Voir la doc](CI_CD_README.md))
 
 ## Stack
 - **Frontend**: Next.js 14 (App Router) + Tailwind CSS + React Query + Zustand
